@@ -1,0 +1,139 @@
+﻿<UserControl x:Class="ST1B.UI.Core.CustomControls.FilterHeader"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:fa="clr-namespace:FontAwesome.Sharp;assembly=FontAwesome.Sharp">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </UserControl.Resources>
+    
+    <ScrollViewer x:Name="HeaderScrollViewer"
+VerticalScrollBarVisibility="Hidden"
+			 HorizontalScrollBarVisibility="Hidden">
+
+        <Grid Margin="0,10,0,0" HorizontalAlignment="Stretch">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <!-- Sort Button -->
+                <ColumnDefinition Width="*"/>
+                <!-- Ordenar Por -->
+                <ColumnDefinition Width="*"/>
+                <!-- Status -->
+                <ColumnDefinition Width="{Binding StockColumnWidth, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"/>
+                <!-- Estoque -->
+                <ColumnDefinition Width="20"/>
+                <!-- Search Icon -->
+                <ColumnDefinition Width="4*"/>
+                <!-- Search Box -->
+                <ColumnDefinition Width="*"/>
+                <!-- Botão Pesquisar -->
+                <ColumnDefinition Width="*"/>
+                <!-- Botão Adicionar -->
+            </Grid.ColumnDefinitions>
+
+            <!-- Botão Ordenar -->
+            <Button x:Name="SortButton"
+                    Width="22" Height="22" Margin="5,17,5,0"
+                    Command="{Binding SortCommand}"
+                    Style="{StaticResource SortButton}"
+                    KeyboardNavigation.TabIndex="6">
+                <fa:IconImage Icon="{Binding IsAscending, Converter={StaticResource BoolToArrowIconConverter}}"
+                              Foreground="{Binding IsAscending, Converter={StaticResource BoolToArrowColorConverter}}"
+                              Width="18" Height="18"/>
+            </Button>
+
+            <!-- ORDENAR POR -->
+            <StackPanel Grid.Column="1" Orientation="Vertical">
+                <TextBlock 
+    Text="{Binding SortLabel}" 
+    Foreground="{StaticResource TextPrimary}" 
+    FontSize="14" 
+    FontWeight="Bold" 
+    FontFamily="Montserrat"/>
+                <ComboBox ItemsSource="{Binding FilterSortItems}"
+                          SelectedItem="{Binding SelectedSortFilter, Mode=TwoWay}"
+                          Style="{StaticResource FocusableComboBox}"
+                          KeyboardNavigation.TabIndex="7"/>
+            </StackPanel>
+
+            <!-- STATUS -->
+            <StackPanel Grid.Column="2" Orientation="Vertical">
+                <TextBlock 
+    Text="{Binding StatusLabel}" 
+    Foreground="{StaticResource TextPrimary}" 
+    FontSize="14" 
+    FontWeight="Bold" 
+    FontFamily="Montserrat"/>
+                <ComboBox ItemsSource="{Binding FilterStatusItems}"
+                          SelectedItem="{Binding SelectedStatusFilter, Mode=TwoWay}"
+                          Style="{StaticResource FocusableComboBox}"
+                          KeyboardNavigation.TabIndex="8"/>
+            </StackPanel>
+
+            <!-- ESTOQUE -->
+            <StackPanel Grid.Column="3" Orientation="Vertical" 
+                Visibility="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl}}, Path=IsStockFilterVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <TextBlock 
+            Text="{Binding StockLabel}" 
+            Foreground="{StaticResource TextPrimary}" 
+            FontSize="14" 
+            FontWeight="Bold" 
+            FontFamily="Montserrat"/>
+                <ComboBox ItemsSource="{Binding FilterStockItems}"
+                  SelectedItem="{Binding SelectedStockFilter, Mode=TwoWay}"
+                  Style="{StaticResource FocusableComboBox}"
+                  KeyboardNavigation.TabIndex="9"/>
+            </StackPanel>
+
+            <!-- SEARCH ICON -->
+            <fa:IconImage Grid.Column="4"
+                          Icon="Search"
+                          Width="20" Height="20"
+                          Margin="0,7,0,0"
+                          Foreground="{StaticResource AccentPrimary}"
+                          VerticalAlignment="Center"/>
+
+            <TextBox Grid.Column="5"
+         Text="{Binding SearchText, Mode=TwoWay}"
+         Style="{StaticResource DefaultTextBox}"
+         Tag="Pesquisar..."
+         Margin="5,7,10,0"
+         Height="30"
+         MinWidth="80"
+         VerticalAlignment="Center"
+         HorizontalAlignment="Stretch"
+         FontFamily="Montserrat"
+         FontSize="14"
+         KeyboardNavigation.TabIndex="10"/>
+
+            <!-- BOTÃO PESQUISAR -->
+            <Button Grid.Column="6"
+                    Command="{Binding SearchCommand}"
+                    Style="{StaticResource PrimaryButton}"
+                    Margin="0,0,10,0"
+                    Height="Auto"
+                    HorizontalAlignment="Stretch"
+                    KeyboardNavigation.TabIndex="11">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <fa:IconImage Icon="Search" Width="14" Height="14" Foreground="White" Margin="0,0,5,0"/>
+                    <TextBlock Text="Pesquisar" FontFamily="Montserrat" FontSize="12"/>
+                </StackPanel>
+            </Button>
+
+            <!-- BOTÃO ADICIONAR -->
+            <Button Grid.Column="7"
+                    Command="{Binding AddCommand}"
+                    Style="{StaticResource SuccessButton}"
+                    Margin="0,0,30,0"
+                    Height="Auto"
+                    HorizontalContentAlignment="Right"
+                    KeyboardNavigation.TabIndex="12">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <fa:IconImage Icon="Plus" Width="14" Height="14" Foreground="White" Margin="0,0,5,0"/>
+                    <TextBlock Text="Adicionar" FontFamily="Montserrat" FontSize="12"/>
+                </StackPanel>
+            </Button>
+
+        </Grid>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,130 @@
+﻿<UserControl x:Class="ST1B.UI.Modules.Products.Views.StockReductionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:fa="clr-namespace:FontAwesome.Sharp;assembly=FontAwesome.Sharp"
+             Background="{StaticResource BaseDark1}">
+
+    <UserControl.Resources>
+        <!-- Estilo Global para Todos os TextBox -->
+        <Style TargetType="TextBox" BasedOn="{StaticResource DetailsTextBox}"/>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Header -->
+            <RowDefinition Height="*"/>
+            <!-- Conteúdo -->
+            <RowDefinition Height="Auto"/>
+            <!-- Footer -->
+        </Grid.RowDefinitions>
+
+        <!-- ================= HEADER ================= -->
+        <Border Background="{StaticResource BaseDark2}" Padding="10" BorderBrush="{StaticResource GrayBorder}" BorderThickness="0,0,0,1">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <TextBlock Text="Baixa de Estoque"
+                               Foreground="{StaticResource TextPrimary}"
+                               FontSize="28"
+                               FontWeight="SemiBold"
+                               Margin="0,0,12,0"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ================= CONTEÚDO ================= -->
+        <ScrollViewer Grid.Row="1" Margin="0,5,0,10" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="40,10,40,20">
+                <!-- Lote e Quantidade -->
+                <TextBlock Text="Detalhes de Baixa" Style="{StaticResource TitleDetailsTextBlock}" Margin="0,0,0,10"/>
+
+                <Grid Margin="0,5,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Lote Selecionado -->
+                    <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                        <TextBlock Text="Lote" Style="{StaticResource DetailsTextBlock}"/>
+                        <ComboBox Style="{StaticResource FocusableComboBox}"
+                                  Height="40"
+                                  ItemsSource="{Binding Batches}"
+                                  DisplayMemberPath="BatchCode"
+                                  SelectedItem="{Binding SelectedBatch, Mode=TwoWay}"
+                                  IsEnabled="{Binding IsEditingMode}"/>
+                    </StackPanel>
+
+                    <!-- Quantidade a Ser Baixada (CORRIGIDO) -->
+                    <Grid Grid.Column="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <!-- Linha para o Título "Quantidade a Baixar" -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- Linha para o TextBox de entrada -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- Linha para o "Estoque Lote" -->
+                        </Grid.RowDefinitions>
+
+                        <!-- Título "Quantidade a Baixar" -->
+                        <TextBlock Grid.Row="0"
+               Text="Quantidade a Baixar"
+               Style="{StaticResource DetailsTextBlock}"
+               VerticalAlignment="Center"/>
+
+                        <!-- Campo de Entrada da Quantidade - Fica na segunda linha (Row 1) -->
+                        <TextBox Grid.Row="1"
+             Text="{Binding ReductionQuantity, Mode=TwoWay}"
+             IsReadOnly="{Binding IsReadOnlyMode}"
+             VerticalAlignment="Center" Height="40"/>
+
+                        <!-- Rótulo "Estoque Lote" - Fica na terceira linha (Row 2) -->
+                        <StackPanel Grid.Row="2" 
+                Orientation="Horizontal" 
+                VerticalAlignment="Center" 
+                HorizontalAlignment="Right">
+                            <TextBlock Text="Quantidade no Lote: "
+                   Foreground="{StaticResource TextSecondary}"
+                   Style="{StaticResource DetailsTextBlock}"
+                   FontSize="12"
+                   Margin="0,0,5,0"/>
+                            <TextBlock Text="{Binding SelectedBatch.Quantity}"
+                   Foreground="{StaticResource TextPrimary}"
+                   Style="{StaticResource DetailsTextBlock}"
+                   FontSize="12"
+                   FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Grid>
+
+
+                </Grid>
+
+                <!-- Motivo da Baixa -->
+                <StackPanel Margin="0,10,0,0">
+                    <TextBlock Text="Motivo da Baixa" Style="{StaticResource DetailsTextBlock}"/>
+                    <TextBox Text="{Binding ReductionReason, Mode=TwoWay}" Height="80" Margin="0,5,0,0"/>
+                </StackPanel>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ================= FOOTER ================= -->
+        <Border Grid.Row="2" Background="{StaticResource BaseDark2}" BorderBrush="{StaticResource GrayBorder}" BorderThickness="0,1,0,0" Padding="25,15">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Height="40" Margin="10">
+                <Button Content="Confirmar Baixa"
+                        Height="Auto"
+                        HorizontalAlignment="Left"
+                        KeyboardNavigation.TabIndex="11" FontSize="18" Margin="0,0,30,0" Width="200" Style="{StaticResource PrimaryButton}" Command="{Binding ReduceStockCommand}" Visibility="{Binding IsEditingMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                <Button Content="Cancelar"
+                        Height="Auto"
+                        HorizontalContentAlignment="Center"
+                        FontSize="18" Margin="0,0,30,0"
+                        KeyboardNavigation.TabIndex="12" Width="200" Background="{StaticResource GrayBorder}" Style="{StaticResource SecondaryButton}" Command="{Binding CancelCommand}"/>
+                <Button Content="Fechar"
+                        Height="Auto"
+                        HorizontalContentAlignment="Right"
+                        FontSize="18" Width="200" Style="{StaticResource SecondaryButton}" Command="{Binding CloseCommand}"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

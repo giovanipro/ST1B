@@ -1,0 +1,59 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="UI\Resources\Images\key-icon.png" />
+    <None Remove="UI\Resources\Images\profile-picture.png" />
+    <None Remove="UI\Resources\Images\system-logo.png" />
+    <None Remove="UI\Resources\Images\user-icon.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Remove="Application\App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Include="Application\App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+    <PackageReference Include="FontAwesome.Sharp" Version="6.6.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.11" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.135" />
+    <PackageReference Include="MySql.Data" Version="9.5.0" />
+    <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="9.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="UI\Resources\Images\key-icon.png" />
+    <Resource Include="UI\Resources\Images\profile-picture.png" />
+    <Resource Include="UI\Resources\Images\system-logo.png" />
+    <Resource Include="UI\Resources\Images\user-icon.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Infrasctructure\Utils\" />
+    <Folder Include="Tests\" />
+    <Folder Include="UI\Modules\AccountsPayable\Items\" />
+    <Folder Include="UI\Modules\AccountsReceivable\Items\" />
+    <Folder Include="UI\Modules\CashRegister\Items\" />
+    <Folder Include="UI\Modules\Home\Items\" />
+    <Folder Include="UI\Modules\Login\Items\" />
+    <Folder Include="UI\Modules\Main\Items\" />
+    <Folder Include="UI\Modules\NewSale\Items\" />
+    <Folder Include="UI\Modules\Sales\Items\" />
+  </ItemGroup>
+
+</Project>

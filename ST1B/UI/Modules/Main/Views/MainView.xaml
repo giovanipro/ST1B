@@ -1,0 +1,195 @@
+﻿<Window x:Class="ST1B.UI.Modules.Main.Views.MainView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
+        mc:Ignorable="d"
+        Title="MainWindowView" Height="700" Width="1300"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        Background="#01000000"
+        AllowsTransparency="True"
+        Focusable="True">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome
+            ResizeBorderThickness="5"
+            CaptionHeight="0"
+            CornerRadius="10"
+            GlassFrameThickness="0"/>
+    </WindowChrome.WindowChrome>
+
+    <Border CornerRadius="10" BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="20" ShadowDepth="0" Color="Black" Opacity="0.4"/>
+        </Border.Effect>
+
+        <Border.BorderBrush>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="{StaticResource winBorderColor1}" Offset="0"/>
+                <GradientStop Color="{StaticResource winBorderColor2}" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.BorderBrush>
+
+        <Grid KeyboardNavigation.TabNavigation="Continue"
+      KeyboardNavigation.ControlTabNavigation="None">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Sidebar -->
+            <Border CornerRadius="10,0,0,10" Grid.Column="0">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.7">
+                        <GradientStop Color="{StaticResource primaryBackColor1Color}" Offset="0"/>
+                        <GradientStop Color="{StaticResource primaryBackColor2Color}" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+
+                <StackPanel KeyboardNavigation.IsTabStop="False">
+                    <!-- Logo -->
+                    <StackPanel Orientation="Horizontal" Height="67" Margin="0,25,0,30" Width="192"
+                    Focusable="False" KeyboardNavigation.IsTabStop="False">
+                        <Image Source="/UI/Resources/Images/system-logo.png" Height="50" Focusable="False"/>
+                    </StackPanel>
+
+                    <ListBox x:Name="MenuListBox"
+         SelectedIndex="{Binding SelectedMenuIndex, Mode=TwoWay}"
+         ItemsSource="{Binding MenuItems}"
+         Background="Transparent"
+         BorderThickness="0"
+         ScrollViewer.VerticalScrollBarVisibility="Hidden"
+         HorizontalContentAlignment="Stretch"
+         Focusable="False"
+                             IsTabStop="False"
+                             KeyboardNavigation.TabIndex="5"
+         KeyboardNavigation.TabNavigation="Once">
+
+                        <ListBox.Resources>
+                            <!-- Remover o estilo de foco visual do ListBoxItem -->
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Padding" Value="0"/>
+                                <Setter Property="BorderThickness" Value="0"/>
+                                <Setter Property="Focusable" Value="False"/>
+                                <Setter Property="KeyboardNavigation.TabIndex" Value="5"/>
+                                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                                <!-- Remove o estilo de foco -->
+                            </Style>
+                        </ListBox.Resources>
+
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <RadioButton x:Name="RadioButtonControl"
+                         Style="{StaticResource menuButton}"
+                         Tag="{Binding Color}"
+                         IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                         Command="{Binding DataContext.ShowViewCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                         CommandParameter="{Binding ViewType}"
+                         HorizontalContentAlignment="Stretch"
+                         Focusable="True"
+                         KeyboardNavigation.IsTabStop="True"
+                                             KeyboardNavigation.TabIndex="5"
+                         KeyboardNavigation.TabNavigation="None">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,5">
+                                        <fa:IconImage Icon="{Binding Icon}" Style="{StaticResource menuButtonIcon}" Focusable="False" KeyboardNavigation.IsTabStop="False"/>
+                                        <TextBlock Text="{Binding Caption}" Style="{StaticResource menuButtonText}" Margin="10,0,0,0" Focusable="False" KeyboardNavigation.IsTabStop="False"/>
+                                    </StackPanel>
+                                </RadioButton>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </Border>
+
+            <!-- Conteúdo principal -->
+            <Border CornerRadius="0,10,10,0" Grid.Column="1"
+                    Focusable="False" KeyboardNavigation.IsTabStop="False">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="1,1" EndPoint="0,0">
+                        <GradientStop Color="{StaticResource primaryBackColor1Color}" Offset="0"/>
+                        <GradientStop Color="{StaticResource primaryBackColor2Color}" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+
+                <Grid Focusable="False" KeyboardNavigation.IsTabStop="False">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="25"/>
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Control bar -->
+                    <StackPanel x:Name="pnlControlBar"
+                                Grid.Row="0"
+                                Orientation="Horizontal"
+                                FlowDirection="RightToLeft"
+                                Background="Transparent"
+                                Margin="0,0,5,0"
+                                Focusable="False"
+                                KeyboardNavigation.IsTabStop="False">
+                        <Button x:Name="btnClose" Style="{StaticResource controlButton}" Tag="{StaticResource color3}" Click="btnClose_Click"
+                                Focusable="False" KeyboardNavigation.IsTabStop="False">
+                            <fa:IconImage Icon="Xmark" Style="{StaticResource controlButtonIcon}" Focusable="False"/>
+                        </Button>
+                        <Button x:Name="btnMaximize" Style="{StaticResource controlButton}" Tag="{StaticResource color4}" Click="btnMaximize_Click"
+                                Focusable="False" KeyboardNavigation.IsTabStop="False">
+                            <fa:IconImage Icon="Square" Style="{StaticResource controlButtonIcon}" Focusable="False"/>
+                        </Button>
+                        <Button x:Name="btnMinimize" Style="{StaticResource controlButton}" Tag="{StaticResource winBorderColor2}" Click="btnMinimize_Click"
+                                Focusable="False" KeyboardNavigation.IsTabStop="False">
+                            <fa:IconImage Icon="WindowMinimize" Width="12" Style="{StaticResource controlButtonIcon}" Focusable="False"/>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- Header / Caption -->
+                    <Grid Grid.Row="1" Focusable="False" KeyboardNavigation.IsTabStop="False">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Focusable="False"
+                                    KeyboardNavigation.IsTabStop="False">
+                            <fa:IconImage Icon="{Binding Icon}" Height="30" Width="30" Foreground="{Binding Color}" Margin="35,0,5,0" Focusable="False"/>
+                            <TextBlock Text="{Binding Caption}" Foreground="{Binding Color}" Margin="0,5,0,0" FontSize="30" FontFamily="Montserrat" FontWeight="Medium"
+                                       VerticalAlignment="Center" Focusable="False" KeyboardNavigation.IsTabStop="False"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" FlowDirection="RightToLeft" VerticalAlignment="Center" Margin="0,0,10,0"
+                                    Focusable="False" KeyboardNavigation.IsTabStop="False">
+                            <Button Style="{StaticResource TopBarIconButton}" Tag="{StaticResource color10}" KeyboardNavigation.TabIndex="4">
+                                <fa:IconImage Icon="AngleDown" Height="12" Width="12" Style="{StaticResource TopBarIcon}" Focusable="False"/>
+                            </Button>
+                            <TextBlock Text="{Binding CurrentUserAccount.DisplayName}" Foreground="{StaticResource titleColor3}" FontFamily="Montserrat" FontSize="12"
+                                       VerticalAlignment="Center" Focusable="False" KeyboardNavigation.IsTabStop="False"/>
+                            <Ellipse Height="35" Width="35" Stroke="{StaticResource plainTextColor3}" StrokeThickness="2" Margin="10,0,10,0">
+                                <Ellipse.Fill>
+                                    <ImageBrush 
+                                        ImageSource="/UI/Resources/Images/profile-picture.png"
+                                        Stretch="UniformToFill"
+                                        AlignmentX="Center"
+                                        AlignmentY="Center"/>
+                                </Ellipse.Fill>
+                            </Ellipse>
+                            <Button Style="{StaticResource TopBarIconButton}" Tag="{StaticResource color7}" KeyboardNavigation.TabIndex="3">
+                                <fa:IconImage Icon="Clock" Style="{StaticResource TopBarIcon}" Focusable="False"/>
+                            </Button>
+                            <Button Style="{StaticResource TopBarIconButton}" Tag="{StaticResource color3}" KeyboardNavigation.TabIndex="2">
+                                <fa:IconImage Icon="Envelope" Style="{StaticResource TopBarIcon}" Focusable="False"/>
+                            </Button>
+                            <Button Style="{StaticResource TopBarIconButton}" Tag="{StaticResource color9}" KeyboardNavigation.TabIndex="1">
+                                <fa:IconImage Icon="Bell" Style="{StaticResource TopBarIcon}" Focusable="False"/>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Child views -->
+                    <ContentControl x:Name="ContentView" Content="{Binding CurrentChildView}" Grid.Row="2" Margin="15,10,15,15"
+                                    Focusable="False" KeyboardNavigation.IsTabStop="False"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

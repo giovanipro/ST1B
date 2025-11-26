@@ -1,0 +1,37 @@
+﻿<Application x:Class="ST1B.Application.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:ST1B.UI.Core.ViewModels"
+             xmlns:Converters="clr-namespace:ST1B.UI.Core.Converters"
+             Startup="ApplicationStart">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- DataTemplate genérico -->
+            <DataTemplate DataType="{x:Type vm:ViewModelBase}">
+                <ContentPresenter Loaded="OnViewModelLoaded"/>
+            </DataTemplate>
+
+            <!-- Conversor customizado -->
+            <Converters:BoolToArrowIconConverter x:Key="BoolToArrowIconConverter"/>
+            <Converters:BoolToArrowColorConverter x:Key="BoolToArrowColorConverter"/>
+            <Converters:InverseBooleanConverter x:Key="InverseBooleanConverter"/>
+            <!-- Outros recursos -->
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+
+            <!-- Dicionários mesclados -->
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/UI/Core/Styles/UIColors.xaml"/>
+                <ResourceDictionary Source="/UI/Core/Styles/ButtonStyles.xaml"/>
+                <ResourceDictionary Source="/UI/Core/Styles/ComboBoxStyles.xaml"/>
+                <ResourceDictionary Source="/UI/Core/Styles/TextBoxStyles.xaml"/>
+                <ResourceDictionary Source="/UI/Core/Styles/DataGridViewStyles.xaml"/>
+                <ResourceDictionary Source="/UI/Core/Styles/ScrollBarStyles.xaml"/>
+                <ResourceDictionary Source="/UI/Core/Styles/ListViewStyles.xaml"/>
+                <ResourceDictionary Source="/UI/Core/Styles/TextBlockStyles.xaml"/>
+                <ResourceDictionary Source="/UI/Core/Components/MessageBox/FocusVisual.xaml"/>
+                <ResourceDictionary Source="/UI/Core/Components/MessageBox/ShakeAnimation.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

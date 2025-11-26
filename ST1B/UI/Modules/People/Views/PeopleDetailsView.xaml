@@ -1,0 +1,322 @@
+﻿<UserControl x:Class="ST1B.UI.Modules.People.Views.PeopleDetailsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:behaviors="clr-namespace:ST1B.UI.Core.Behaviors"
+             xmlns:fa="clr-namespace:FontAwesome.Sharp;assembly=FontAwesome.Sharp"
+             Background="{StaticResource BaseDark1}">
+
+    <UserControl.Resources>
+        <!-- Estilo Global para Todos os TextBox (Preservado) -->
+        <Style TargetType="TextBox" BasedOn="{StaticResource DetailsTextBox}"/>
+
+        <!-- Estilo para o cabeçalho das colunas do Address Grid -->
+        <Style x:Key="AddressGridViewColumnHeaderStyle" TargetType="GridViewColumnHeader" BasedOn="{StaticResource GridViewColumnHeaderStyle}">
+            <Setter Property="Background" Value="{StaticResource BaseDark3}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Header -->
+            <RowDefinition Height="*"/>
+            <!-- Conteúdo -->
+            <RowDefinition Height="Auto"/>
+            <!-- Footer -->
+        </Grid.RowDefinitions>
+
+        <!-- ================= HEADER ================= -->
+        <Border Background="{StaticResource BaseDark2}" Padding="10" BorderBrush="{StaticResource GrayBorder}" BorderThickness="0,0,0,1">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <TextBlock Text="Detalhes da Pessoa"
+                               Foreground="{StaticResource TextPrimary}"
+                               FontSize="28"
+                               FontWeight="SemiBold"
+                               Margin="0,0,12,0"/>
+                    <!-- Exibe o Nome/Razão Social da Pessoa -->
+                    <TextBlock Text="{Binding People.RecipientName}"
+                               Foreground="{StaticResource TextPrimary}"
+                               FontSize="18"
+                               TextAlignment="Center"
+                               Margin="0,5,0,0"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ================= CONTEÚDO ================= -->
+        <ScrollViewer Grid.Row="1" Margin="0,5,0,10" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="40,10,40,20">
+
+                <!-- 1. Informações Pessoais (Campos da Tabela 'People') -->
+                <TextBlock Text="Informações da Pessoa" Style="{StaticResource TitleDetailsTextBlock}"/>
+                <Grid Margin="0,5,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <!-- RecipientName/LegalName -->
+                        <ColumnDefinition Width="*"/>
+                        <!-- TaxId -->
+                        <ColumnDefinition Width="*"/>
+                        <!-- PeopleType -->
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Razão Social / Nome Legal -->
+                    <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,20,15">
+                        <TextBlock Text="Razão Social / Nome Legal" Style="{StaticResource DetailsTextBlock}"/>
+                        <TextBox Text="{Binding People.LegalName, Mode=TwoWay}" IsReadOnly="{Binding IsReadOnlyMode}"/>
+                    </StackPanel>
+
+                    <!-- CPF/CNPJ (tax_id) -->
+                    <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,20,15">
+                        <TextBlock Text="CPF/CNPJ" Style="{StaticResource DetailsTextBlock}"/>
+                        <TextBox Text="{Binding People.TaxId, Mode=TwoWay}" IsReadOnly="{Binding IsReadOnlyMode}"/>
+                    </StackPanel>
+
+                    <!-- Tipo de Pessoa (People_type) -->
+                    <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,15">
+                        <TextBlock Text="Tipo de Pessoa" Style="{StaticResource DetailsTextBlock}"/>
+                        <ComboBox Style="{StaticResource FocusableComboBox}"
+                            Height="40"
+                            ItemsSource="{Binding PeopleTypeOptions}"
+                                  SelectedItem="{Binding People.PeopleType, Mode=TwoWay}"
+                                  IsEnabled="{Binding IsReadOnlyMode, Converter={StaticResource InverseBooleanConverter}}"
+                           DisplayMemberPath="people_type_name"
+                           SelectedValuePath="people_type_id"
+                           SelectedValue="{Binding People.PeopleType, Mode=TwoWay}"/>
+                    </StackPanel>
+
+                    <!-- Nome Fantasia / Nome para Contato (trade_name) -->
+                    <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,20,0">
+                        <TextBlock Text="Nome Fantasia / Apelido" Style="{StaticResource DetailsTextBlock}"/>
+                        <TextBox Text="{Binding People.TradeName, Mode=TwoWay}" IsReadOnly="{Binding IsReadOnlyMode}"/>
+                    </StackPanel>
+
+                    <!-- Nome do Destinatário (recipient_name) -->
+                    <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,0,20,0">
+                        <TextBlock Text="Contato" Style="{StaticResource DetailsTextBlock}"/>
+                        <TextBox Text="{Binding People.RecipientName, Mode=TwoWay}" IsReadOnly="{Binding IsReadOnlyMode}"/>
+                    </StackPanel>
+
+                    <!-- Identificador Estrangeiro (foreign_id_number) -->
+                    <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,0,0,0">
+                        <TextBlock Text="RG / Identificador Estrangeiro" Style="{StaticResource DetailsTextBlock}"/>
+                        <TextBox Text="{Binding People.ForeignIdNumber, Mode=TwoWay}" IsReadOnly="{Binding IsReadOnlyMode}"/>
+                    </StackPanel>
+
+                </Grid>
+
+                <!-- 2. Lista de Endereços ('People_address') -->
+                <TextBlock Text="Lista de Endereços" Style="{StaticResource TitleDetailsTextBlock}" Margin="0,25,0,0"/>
+
+                <!-- Botões de Ação para Endereços -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,5,0,5">
+                    <Button Content="Novo Endereço"
+                            Style="{StaticResource SecondaryButton}"
+                            Height="30" Width="180"
+                            Margin="0,0,10,0"
+                            Command="{Binding AddAddressCommand}"
+                            Visibility="{Binding IsEditingMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                </StackPanel>
+
+                <ListView ItemsSource="{Binding People.Addresses}"
+                          SelectedItem="{Binding SelectedAddress, Mode=TwoWay}"
+                          Margin="0,5,0,0"
+                          Style="{StaticResource ListViewStyles}"
+                          Height="200">
+                    <ListView.View>
+                        <GridView>
+                            <!-- Colunas do ListView -->
+                            <GridViewColumn Header="CEP" Width="100" HeaderContainerStyle="{StaticResource AddressGridViewColumnHeaderStyle}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding PostalCode}" VerticalAlignment="Center" TextAlignment="Center"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Logradouro" Width="200" HeaderContainerStyle="{StaticResource AddressGridViewColumnHeaderStyle}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding StreetName}" VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Número" Width="80" HeaderContainerStyle="{StaticResource AddressGridViewColumnHeaderStyle}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Number}" VerticalAlignment="Center" TextAlignment="Center"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Bairro" Width="150" HeaderContainerStyle="{StaticResource AddressGridViewColumnHeaderStyle}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Neighborhood}" VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Cidade/UF" Width="150" HeaderContainerStyle="{StaticResource AddressGridViewColumnHeaderStyle}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock VerticalAlignment="Center"><Run Text="{Binding CityName}"/> - <Run Text="{Binding StateAbbr}"/></TextBlock>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Ações" Width="150" HeaderContainerStyle="{StaticResource AddressGridViewColumnHeaderStyle}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <!-- Remove Address Button -->
+                                            <Button Content="Remover"
+                                                    Style="{StaticResource DangerButton}"
+                                                    Height="25" Width="80"
+                                                    Command="{Binding DataContext.RemoveAddressCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
+                                                    CommandParameter="{Binding}"
+                                                    Visibility="{Binding DataContext.IsEditingMode, RelativeSource={RelativeSource AncestorType={x:Type ListView}}, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+
+                <!-- 3. Detalhes/Edição do Endereço Selecionado -->
+                <TextBlock Text="Detalhes do Endereço Selecionado" Style="{StaticResource TitleDetailsTextBlock}" Margin="0,25,0,0"/>
+
+                <Grid Margin="0,5,0,0" DataContext="{Binding SelectedAddress}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Linha 0: CEP, Logradouro, Número -->
+                    <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,20,15">
+                        <TextBlock Text="CEP" Style="{StaticResource DetailsTextBlock}"/>
+                        <TextBox Text="{Binding PostalCode, Mode=TwoWay}" IsReadOnly="{Binding DataContext.IsReadOnlyMode, RelativeSource={RelativeSource AncestorType={x:Type StackPanel}}}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,20,15">
+                        <TextBlock Text="Logradouro" Style="{StaticResource DetailsTextBlock}"/>
+                        <TextBox Text="{Binding StreetName, Mode=TwoWay}" IsReadOnly="{Binding DataContext.IsReadOnlyMode, RelativeSource={RelativeSource AncestorType={x:Type StackPanel}}}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,15">
+                        <TextBlock Text="Número" Style="{StaticResource DetailsTextBlock}"/>
+                        <TextBox Text="{Binding Number, Mode=TwoWay}" IsReadOnly="{Binding DataContext.IsReadOnlyMode, RelativeSource={RelativeSource AncestorType={x:Type StackPanel}}}"/>
+                    </StackPanel>
+
+                    <!-- Linha 1: Complemento, Bairro -->
+                    <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,20,15">
+                        <TextBlock Text="Complemento" Style="{StaticResource DetailsTextBlock}"/>
+                        <TextBox Text="{Binding Complement, Mode=TwoWay}" IsReadOnly="{Binding DataContext.IsReadOnlyMode, RelativeSource={RelativeSource AncestorType={x:Type StackPanel}}}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,0,20,15" Grid.ColumnSpan="2">
+                        <TextBlock Text="Bairro" Style="{StaticResource DetailsTextBlock}"/>
+                        <TextBox Text="{Binding Neighborhood, Mode=TwoWay}" IsReadOnly="{Binding DataContext.IsReadOnlyMode, RelativeSource={RelativeSource AncestorType={x:Type StackPanel}}}"/>
+                    </StackPanel>
+
+                    <!-- Linha 2: Cidade, UF, País -->
+                    <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,20,15">
+                        <TextBlock Text="Cidade (Nome)" Style="{StaticResource DetailsTextBlock}"/>
+                        <TextBox Text="{Binding CityName, Mode=TwoWay}" IsReadOnly="{Binding DataContext.IsReadOnlyMode, RelativeSource={RelativeSource AncestorType={x:Type StackPanel}}}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Grid.Column="1" Margin="0,0,20,15">
+                        <TextBlock Text="Estado (Sigla)" Style="{StaticResource DetailsTextBlock}"/>
+                        <TextBox Text="{Binding StateAbbr, Mode=TwoWay}" MaxLength="2" IsReadOnly="{Binding DataContext.IsReadOnlyMode, RelativeSource={RelativeSource AncestorType={x:Type StackPanel}}}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Grid.Column="2" Margin="0,0,0,15">
+                        <TextBlock Text="País" Style="{StaticResource DetailsTextBlock}"/>
+                        <TextBox Text="{Binding Country, Mode=TwoWay}" IsReadOnly="{Binding DataContext.IsReadOnlyMode, RelativeSource={RelativeSource AncestorType={x:Type StackPanel}}}"/>
+                    </StackPanel>
+
+                    <!-- Linha 3: Código do Município, Código de Área -->
+                    <StackPanel Grid.Row="3" Grid.Column="0" Margin="0,0,20,0">
+                        <TextBlock Text="Cód. Município (city_code)" Style="{StaticResource DetailsTextBlock}"/>
+                        <TextBox Text="{Binding CityCode, Mode=TwoWay}" IsReadOnly="{Binding DataContext.IsReadOnlyMode, RelativeSource={RelativeSource AncestorType={x:Type StackPanel}}}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="3" Grid.Column="1" Margin="0,0,20,0">
+                        <TextBlock Text="Cód. Área (Area_code)" Style="{StaticResource DetailsTextBlock}"/>
+                        <TextBox Text="{Binding AreaCode, Mode=TwoWay}" IsReadOnly="{Binding DataContext.IsReadOnlyMode, RelativeSource={RelativeSource AncestorType={x:Type StackPanel}}}"/>
+                    </StackPanel>
+
+                </Grid>
+
+                <!-- 4. Controle do Registro (Datas e Status) -->
+                <TextBlock Text="Controle do Registro" Style="{StaticResource TitleDetailsTextBlock}" Margin="0,25,0,0"/>
+                <Grid Margin="0,5,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                        <TextBlock Text="Data de Criação" Style="{StaticResource DetailsTextBlock}"/>
+                        <TextBox Text="{Binding CreatedAt, StringFormat=dd/MM/yyyy HH:mm:ss, Mode=OneWay}" IsReadOnly="True"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Margin="0,0,20,0">
+                        <TextBlock Text="Última Modificação" Style="{StaticResource DetailsTextBlock}"/>
+                        <TextBox Text="{Binding UpdatedAt, StringFormat=dd/MM/yyyy HH:mm:ss, Mode=OneWay}" IsReadOnly="True"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Status" Style="{StaticResource DetailsTextBlock}"/>
+                        <ComboBox Style="{StaticResource FocusableComboBox}"
+                                  Height="40"
+                                  ItemsSource="{Binding StatusOptions}"
+                                  SelectedItem="{Binding People.StatusText, Mode=TwoWay}"
+                                  IsEnabled="{Binding IsEditingMode}"/>
+                    </StackPanel>
+                </Grid>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ================= FOOTER ================= -->
+        <Border Grid.Row="2" Background="{StaticResource BaseDark2}" BorderBrush="{StaticResource GrayBorder}" BorderThickness="0,1,0,0" Padding="25,15">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Height="40" Margin="10">
+                <Button Content="Editar"
+                        Height="Auto"
+                        HorizontalAlignment="Left"
+                        KeyboardNavigation.TabIndex="11" FontSize="18" Margin="0,0,30,0" Width="200" Style="{StaticResource PrimaryButton}" Command="{Binding EditCommand}" Visibility="{Binding IsReadOnlyMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                <Button Content="Salvar"
+                        Height="Auto"
+                        HorizontalContentAlignment="Left"
+                        KeyboardNavigation.TabIndex="12" FontSize="18" Margin="0,0,30,0" Width="200" Style="{StaticResource SuccessButton}" Command="{Binding SaveCommand}" Visibility="{Binding IsEditingMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                <Button Content="Cancelar"
+                        Height="Auto"
+                        HorizontalContentAlignment="Center"
+                        FontSize="18"
+                        Margin="0,0,30,0"
+                        KeyboardNavigation.TabIndex="13" Width="200" Background="{StaticResource GrayBorder}" Style="{StaticResource SecondaryButton}" Command="{Binding CancelCommand}" Visibility="{Binding IsEditingMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                <Button Content="Fechar"
+                        Height="Auto"
+                        HorizontalContentAlignment="Right"
+                        FontSize="18" Width="200" Style="{StaticResource SecondaryButton}" Command="{Binding CloseCommand}"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
